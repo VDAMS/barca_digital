@@ -1,5 +1,6 @@
 import 'package:crew_management/providers/notification_provider.dart';
 import 'package:crew_management/ui/delegates/global_search_delegate.dart';
+import 'package:crew_management/services/supabase_service.dart';
 import 'package:crew_management/ui/theme/app_theme.dart';
 import 'package:crew_management/ui/widgets/glass_container.dart';
 import 'package:crew_management/ui/widgets/notification_panel.dart';
@@ -498,6 +499,18 @@ class _SidebarContentState extends State<_SidebarContent> {
           onTap: () => widget.onNavigate(5),
           isCollapsed: widget.isCollapsed,
         ),
+        const Spacer(),
+        _NavItem(
+          icon: Icons.logout_rounded,
+          label: 'Cerrar Sesión',
+          isSelected: false,
+          onTap: () async {
+            await SupabaseService().signOut();
+            // El StreamBuilder en main.dart manejará la redirección
+          },
+          isCollapsed: widget.isCollapsed,
+        ),
+        const SizedBox(height: 16),
       ],
     );
   }

@@ -4,7 +4,9 @@ import 'package:crew_management/providers/notification_provider.dart';
 import 'package:crew_management/providers/theme_provider.dart';
 import 'package:crew_management/services/supabase_service.dart';
 import 'package:crew_management/ui/screens/crew_management_modern_screen.dart';
+import 'package:crew_management/ui/screens/forgot_password_screen.dart';
 import 'package:crew_management/ui/screens/home_screen.dart';
+import 'package:crew_management/ui/screens/login_screen.dart';
 import 'package:crew_management/ui/screens/milestone_dashboard_screen.dart';
 import 'package:crew_management/ui/screens/not_found_screen.dart';
 import 'package:crew_management/ui/screens/plant_detail_screen.dart';
@@ -73,9 +75,27 @@ class MyApp extends StatelessWidget {
       supportedLocales: const [
         Locale('es', 'ES'),
       ],
-      initialRoute: '/',
+      // Auth Flow Wrapper
+      home: StreamBuilder<AuthState>(
+        stream: SupabaseService().authStateChanges,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Scaffold(
+                body: Center(child: CircularProgressIndicator()));
+          }
+
+          final session = snapshot.data?.session;
+          if (session != null) {
+            return const HomeScreen(); // Usuario autenticado
+          } else {
+            return const LoginScreen(); // Usuario no autenticado
+          }
+        },
+      ),
       routes: {
-        '/': (context) => const HomeScreen(),
+        '/login': (context) => const LoginScreen(),
+        '/forgot-password': (context) => const ForgotPasswordScreen(),
+        '/home': (context) => const HomeScreen(),
         '/planning': (context) => const ShiftCalendarScreen(),
         '/planning/create': (context) => const ShiftConfigurationScreen(),
         '/crews': (context) => const CrewManagementModernScreen(),

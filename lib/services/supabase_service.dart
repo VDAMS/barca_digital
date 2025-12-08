@@ -15,6 +15,36 @@ class SupabaseService {
 
   SupabaseClient get client => Supabase.instance.client;
 
+  // --- Authentication ---
+
+  /// Iniciar sesión con email y password
+  Future<AuthResponse> signIn(String email, String password) async {
+    return await client.auth.signInWithPassword(
+      email: email,
+      password: password,
+    );
+  }
+
+  /// Cerrar sesión
+  Future<void> signOut() async {
+    await client.auth.signOut();
+  }
+
+  /// Obtener usuario actual
+  User? getCurrentUser() {
+    return client.auth.currentUser;
+  }
+
+  /// Stream de cambios de estado de autenticación
+  Stream<AuthState> get authStateChanges => client.auth.onAuthStateChange;
+
+  /// Enviar correo de restablecimiento de contraseña
+  Future<void> sendPasswordResetEmail(String email) async {
+    await client.auth.resetPasswordForEmail(email);
+  }
+
+  // --- End Authentication ---
+
   /// Obtener todos los trabajadores activos con su cargo y ubicación (Comuna)
   Future<List<Map<String, dynamic>>> getWorkers() async {
     final response = await client

@@ -6,7 +6,7 @@ const corsHeaders = {
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
-serve(async (req) => {
+serve(async (req: Request) => {
     if (req.method === 'OPTIONS') {
         return new Response('ok', { headers: corsHeaders })
     }
@@ -132,7 +132,7 @@ serve(async (req) => {
         // 3. Execution Loop
         if (functionCall) {
             console.log("Tool Triggered:", functionCall.name)
-            let toolResult = []
+            let toolResult: any = {}
 
             if (functionCall.name === 'launch_crew_planner') {
                 // SPECIAL CASE: ACTION TRIGGER (No DB query needed)
@@ -164,8 +164,8 @@ serve(async (req) => {
                     toolResult = { error: error.message }
                 } else {
                     let filtered = data
-                    if (args.role) filtered = filtered.filter(w => w.tb_cargo?.nombre_cargo?.toLowerCase().includes(args.role.toLowerCase()))
-                    if (args.location) filtered = filtered.filter(w => w.tb_comunas?.nombre_comuna?.toLowerCase().includes(args.location.toLowerCase()))
+                    if (args.role) filtered = filtered.filter((w: any) => w.tb_cargo?.nombre_cargo?.toLowerCase().includes(args.role.toLowerCase()))
+                    if (args.location) filtered = filtered.filter((w: any) => w.tb_comunas?.nombre_comuna?.toLowerCase().includes(args.location.toLowerCase()))
                     toolResult = filtered.slice(0, 10)
                 }
             }
@@ -238,7 +238,7 @@ serve(async (req) => {
         return new Response(
             JSON.stringify({
                 role: 'assistant',
-                content: 'Error: ' + error.message,
+                content: 'Error: ' + (error as Error).message,
                 action: null
             }),
             { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
