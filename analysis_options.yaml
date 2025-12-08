@@ -1,0 +1,28 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # --- DESACTIVAR REGLAS MOLESTAS (Baja el contador drásticamente) ---
+    public_member_api_docs: false      # No te obliga a documentar cada variable (¡Esto suele ser el 50% de los errores!)
+    lines_longer_than_80_chars: false  # Permite líneas largas (VS Code ya ajusta el texto visualmente)
+    sort_constructors_first: false     # No te obliga a mover el constructor arriba del todo si no quieres
+    sort_pub_dependencies: false       # No te obliga a ordenar alfabéticamente el pubspec.yaml
+    always_put_required_named_parameters_first: false # Libertad en el orden de parámetros
+
+    # --- REGLAS QUE SÍ QUEREMOS (Calidad Real) ---
+    avoid_print: true                  # Te avisa de los prints (es mejor borrarlos)
+    prefer_const_constructors: true    # Rendimiento
+    use_build_context_synchronously: true # Evita crashes en la app
+    prefer_final_locals: true          # Seguridad
+    
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
